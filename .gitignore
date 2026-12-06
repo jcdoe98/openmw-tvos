@@ -1,0 +1,21 @@
+# build output, third-party sources and built libraries (deps/build-deps.sh makes them)
+/app/build*
+/app/*.noindex/
+/deps/build/
+/deps/build-sim/
+/deps/src/
+/deps/tvos/
+/deps/tvos-sim/
+# mods are other people's work: players add their own (savehub GameData/openmw/Mods)
+/mods/
+# local test runs, logs and backups
+/simrun-*/
+/tvrun/
+/backups/
+/tools/dds2ktx
+*.before-*
+*.ipa
+*.log
+.DS_Store
+__pycache__/
+/app/files/mods/

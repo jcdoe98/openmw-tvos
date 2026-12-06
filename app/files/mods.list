@@ -1,0 +1,23 @@
+# Mods bundled into the app, in load order (later folders win). One line each:
+#   <folder name in the app>|<source folder, relative to ~/Projects/openmw-tvos/mods>|<plugins to load, comma-separated>
+# A plugin starting with < loads before Bloodmoon.esm (some masters ask for that, e.g. Distant Seafloor).
+# Texture folders: convert them first (tools/convert-textures.sh) and list the converted etc2/<name> folder; the app
+# prefers .ktx over any .dds/.tga, so every texture source needs its converted folder at the same place in the order.
+# Non-etc2 folders are copied without their Textures (the converted etc2 folder replaces them), MWSE scripts or docs.
+# The build copies the folders (app/project.yml) and writes the data=/content= lines into openmw.cfg (tools/mods-cfg.sh).
+etc2-vanilla|etc2/vanilla|
+mop-core|src-mop/00 Core|
+mop-fjalding|src-mop/01 Lake Fjalding Anti-Suck|Lake Fjalding Anti-Suck.ESP
+etc2-mop|etc2/mop-textures|
+etc2-met|etc2/met|
+gitd-core|src-gitd/00 Core|
+etc2-gitd-core|etc2/gitd-core|
+etc2-gitd-hires|etc2/gitd-hires|
+gitd-dormers|src-gitd/03 Telvanni Dormers on Vvardenfell|GITD_Telvanni_Dormers.ESP
+gitd-rr|src-gitd/04 Raven Rock Glass Windows|
+etc2-gitd-rr|etc2/gitd-rr|
+gitd-telv|src-gitd/07 Telvanni Tower Interior Glow OpenMW|
+etc2-gitd-telv|etc2/gitd-telv|
+# removed 2026-12-04 (user: minor effect; ~265 MB of terrain quadtree): seafloor|src-seafloor/00 Core|<distant_seafloor_2.00.esm
+# removed 2026-12-04: seafloor-sol|src-seafloor/01 Patch for vanilla Solstheim location|distant seafloor bloodmoon edges fix.esp
+tlad|tlad-necro/x/00 Full Mod|TLAD Full - Still - Necro Colors.esp

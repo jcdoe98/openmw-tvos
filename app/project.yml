@@ -1,0 +1,97 @@
+name: OpenMWTV
+options:
+  bundleIdPrefix: com.jcdoe98
+  deploymentTarget:
+    tvOS: "17.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: 259XM3CZ7F
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    OPENMW_BUILD: $(HOME)/Projects/openmw/build-tvos
+    MORROWIND_DATA: $(HOME)/Projects/morrowind-data/gog/Data Files
+    # 1: the shareable build, without the game or mods (players' own copy comes from their game server, savehub.py)
+    SHARE_BUILD: "0"
+targets:
+  # the personal build: the game and mods inside
+  OpenMWTV:
+    templates: [MorrowindApp]
+    sources: [Stub, Assets.xcassets]
+  # the shareable build: no game files (they come from the player's game server); "Morrowind" lettered on the icon
+  # (Assets-share.xcassets, made by icon-source/letter.py) so it can be told apart from the personal one on the TV
+  OpenMWTV-Share:
+    templates: [MorrowindApp]
+    sources: [Stub, Assets-share.xcassets]
+    settings:
+      base:
+        SHARE_BUILD: "1"
+targetTemplates:
+  MorrowindApp:
+    type: application
+    platform: tvOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jcdoe98.OpenMWTV
+        PRODUCT_NAME: OpenMWTV
+        EXECUTABLE_NAME: openmw
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Morrowind
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        # the real executable replaces the stub, so no debug dylib split
+        ENABLE_DEBUG_DYLIB: NO
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Morrowind
+        UIRequiredDeviceCapabilities: [arm64]
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers:
+          - ProfileName: ExtendedGamepad
+        UIApplicationExitsOnSuspend: false
+        # tvOS 27 requires the scene life cycle; the SDL2 from the Arx port is patched to use it
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # saves are kept by savehub.py on another machine, found by Bonjour and reached over plain HTTP
+        NSLocalNetworkUsageDescription: Your game files and saved games are kept on a computer on your network.
+        NSBonjourServices: [_gamesaves._tcp]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    postBuildScripts:
+      - name: Swap in OpenMW, its resources and Morrowind
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          app="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH"
+          # debug info out, symbols kept for crash reports
+          strip -S -o "$app/openmw" "$OPENMW_BUILD/OpenMW.app/Contents/MacOS/openmw.app/openmw"
+          # OpenMW finds its resources in Content/ next to the executable (see components/files/macospath.cpp)
+          mkdir -p "$app/Content"
+          rsync -a --delete --exclude "Data Files" --exclude ".DS_Store" --exclude "OpenMW.icns" \
+            "$OPENMW_BUILD/OpenMW.app/Contents/Resources/" "$app/Content/"
+          cp "$PROJECT_DIR/files/settings.cfg" "$app/Content/"
+          cp "$PROJECT_DIR/files/brightness.omwfx" "$app/Content/resources/vfs/shaders/"
+          if [ "${SHARE_BUILD:-0}" = 1 ]; then
+            # no game and no mods: OpenMW's own openmw.cfg (its default fallback values), our paths; the app adds the
+            # player's data folder and content files in the user openmw.cfg once it has copied them (tvos/gamedata.mm)
+            rm -rf "$app/Content/Data Files" "$app/Content/mods"
+            sed -e 's|\.\./Resources/||g' "$OPENMW_BUILD/OpenMW.app/Contents/Resources/openmw.cfg" > "$app/Content/openmw.cfg"
+            printf '\nencoding=win1252\nno-sound=0\n' >> "$app/Content/openmw.cfg"
+          else
+            cp "$PROJECT_DIR/files/openmw.cfg" "$app/Content/"
+            rsync -a --delete --exclude ".DS_Store" "$MORROWIND_DATA/" "$app/Content/Data Files/"
+            # mods from files/mods.list (textures converted with tools/convert-textures.sh), and their openmw.cfg lines
+            "$PROJECT_DIR/../tools/bundle-mods.sh" "$app/Content" "$PROJECT_DIR/files/mods.list" "$PROJECT_DIR/../mods"
+          fi
+          # Xcode signs only when its own inputs changed, so a fresh OpenMW alone would ship unsigned: sign here too
+          if [ -n "${EXPANDED_CODE_SIGN_IDENTITY:-}" ]; then
+            xcent="$TARGET_TEMP_DIR/$FULL_PRODUCT_NAME.xcent"
+            if [ -f "$xcent" ]; then
+              codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --entitlements "$xcent" --generate-entitlement-der "$app"
+            else
+              # simulator builds have no entitlements file
+              codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" "$app"
+            fi
+          fi

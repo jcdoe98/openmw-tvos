@@ -1,0 +1,474 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		39F695966C3B54428980E555 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A53F136A0BCB137E611C6D3 /* Assets.xcassets */; };
+		3EDB60D2B426292E2C7C0488 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = 74E34CB23349A33DBC751594 /* main.c */; };
+		70B84F5A7B98664E6C0E068D /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = 74E34CB23349A33DBC751594 /* main.c */; };
+		DF2B7455F3304658A7580749 /* Assets-share.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C2BF498AD2D3D6157022082 /* Assets-share.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		09DB4543A13CAEE0A36B9F0A /* OpenMWTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenMWTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A53F136A0BCB137E611C6D3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4C2BF498AD2D3D6157022082 /* Assets-share.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets-share.xcassets"; sourceTree = "<group>"; };
+		558794189BB312A5B7F9C32F /* OpenMWTV-Share.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "OpenMWTV-Share.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		74E34CB23349A33DBC751594 /* main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		811E08B4AA455CB3D42CFB63 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				558794189BB312A5B7F9C32F /* OpenMWTV-Share.app */,
+				09DB4543A13CAEE0A36B9F0A /* OpenMWTV.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B4927455D288EB8B3F8E2500 = {
+			isa = PBXGroup;
+			children = (
+				4C2BF498AD2D3D6157022082 /* Assets-share.xcassets */,
+				3A53F136A0BCB137E611C6D3 /* Assets.xcassets */,
+				C9AFC4E5319AB144514A8C4A /* Stub */,
+				811E08B4AA455CB3D42CFB63 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C9AFC4E5319AB144514A8C4A /* Stub */ = {
+			isa = PBXGroup;
+			children = (
+				74E34CB23349A33DBC751594 /* main.c */,
+			);
+			path = Stub;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5D0F8BE7A580D171BC53ADAB /* OpenMWTV-Share */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1FCD9B33A542FCE9B039BD21 /* Build configuration list for PBXNativeTarget "OpenMWTV-Share" */;
+			buildPhases = (
+				C91327AA100249E5601D0610 /* Sources */,
+				E3B75DA05AAD3DD6F146098A /* Resources */,
+				6D1D78CEDD647049CE0C91E1 /* Swap in OpenMW, its resources and Morrowind */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "OpenMWTV-Share";
+			packageProductDependencies = (
+			);
+			productName = "OpenMWTV-Share";
+			productReference = 558794189BB312A5B7F9C32F /* OpenMWTV-Share.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FA6EEF7D6DBA877E1585664F /* OpenMWTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00A7161811E0C793707AFCEB /* Build configuration list for PBXNativeTarget "OpenMWTV" */;
+			buildPhases = (
+				016464461200DE30BB75AE5A /* Sources */,
+				1529421C1C45C5D4D1F2FF4F /* Resources */,
+				8280EE1A169454DFAB6E1C51 /* Swap in OpenMW, its resources and Morrowind */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenMWTV;
+			packageProductDependencies = (
+			);
+			productName = OpenMWTV;
+			productReference = 09DB4543A13CAEE0A36B9F0A /* OpenMWTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F191ED99CAA552CE047A503C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5D0F8BE7A580D171BC53ADAB = {
+						DevelopmentTeam = 259XM3CZ7F;
+						ProvisioningStyle = Automatic;
+					};
+					FA6EEF7D6DBA877E1585664F = {
+						DevelopmentTeam = 259XM3CZ7F;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D15B9905E8AECA3500014D71 /* Build configuration list for PBXProject "OpenMWTV" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B4927455D288EB8B3F8E2500;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 811E08B4AA455CB3D42CFB63 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FA6EEF7D6DBA877E1585664F /* OpenMWTV */,
+				5D0F8BE7A580D171BC53ADAB /* OpenMWTV-Share */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1529421C1C45C5D4D1F2FF4F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39F695966C3B54428980E555 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3B75DA05AAD3DD6F146098A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF2B7455F3304658A7580749 /* Assets-share.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		6D1D78CEDD647049CE0C91E1 /* Swap in OpenMW, its resources and Morrowind */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Swap in OpenMW, its resources and Morrowind";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\napp=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH\"\n# debug info out, symbols kept for crash reports\nstrip -S -o \"$app/openmw\" \"$OPENMW_BUILD/OpenMW.app/Contents/MacOS/openmw.app/openmw\"\n# OpenMW finds its resources in Content/ next to the executable (see components/files/macospath.cpp)\nmkdir -p \"$app/Content\"\nrsync -a --delete --exclude \"Data Files\" --exclude \".DS_Store\" --exclude \"OpenMW.icns\" \\\n  \"$OPENMW_BUILD/OpenMW.app/Contents/Resources/\" \"$app/Content/\"\ncp \"$PROJECT_DIR/files/settings.cfg\" \"$app/Content/\"\ncp \"$PROJECT_DIR/files/brightness.omwfx\" \"$app/Content/resources/vfs/shaders/\"\nif [ \"${SHARE_BUILD:-0}\" = 1 ]; then\n  # no game and no mods: OpenMW's own openmw.cfg (its default fallback values), our paths; the app adds the\n  # player's data folder and content files in the user openmw.cfg once it has copied them (tvos/gamedata.mm)\n  rm -rf \"$app/Content/Data Files\" \"$app/Content/mods\"\n  sed -e 's|\\.\\./Resources/||g' \"$OPENMW_BUILD/OpenMW.app/Contents/Resources/openmw.cfg\" > \"$app/Content/openmw.cfg\"\n  printf '\\nencoding=win1252\\nno-sound=0\\n' >> \"$app/Content/openmw.cfg\"\nelse\n  cp \"$PROJECT_DIR/files/openmw.cfg\" \"$app/Content/\"\n  rsync -a --delete --exclude \".DS_Store\" \"$MORROWIND_DATA/\" \"$app/Content/Data Files/\"\n  # mods from files/mods.list (textures converted with tools/convert-textures.sh), and their openmw.cfg lines\n  \"$PROJECT_DIR/../tools/bundle-mods.sh\" \"$app/Content\" \"$PROJECT_DIR/files/mods.list\" \"$PROJECT_DIR/../mods\"\nfi\n# Xcode signs only when its own inputs changed, so a fresh OpenMW alone would ship unsigned: sign here too\nif [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]; then\n  xcent=\"$TARGET_TEMP_DIR/$FULL_PRODUCT_NAME.xcent\"\n  if [ -f \"$xcent\" ]; then\n    codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --entitlements \"$xcent\" --generate-entitlement-der \"$app\"\n  else\n    # simulator builds have no entitlements file\n    codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" \"$app\"\n  fi\nfi\n";
+		};
+		8280EE1A169454DFAB6E1C51 /* Swap in OpenMW, its resources and Morrowind */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Swap in OpenMW, its resources and Morrowind";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\napp=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH\"\n# debug info out, symbols kept for crash reports\nstrip -S -o \"$app/openmw\" \"$OPENMW_BUILD/OpenMW.app/Contents/MacOS/openmw.app/openmw\"\n# OpenMW finds its resources in Content/ next to the executable (see components/files/macospath.cpp)\nmkdir -p \"$app/Content\"\nrsync -a --delete --exclude \"Data Files\" --exclude \".DS_Store\" --exclude \"OpenMW.icns\" \\\n  \"$OPENMW_BUILD/OpenMW.app/Contents/Resources/\" \"$app/Content/\"\ncp \"$PROJECT_DIR/files/settings.cfg\" \"$app/Content/\"\ncp \"$PROJECT_DIR/files/brightness.omwfx\" \"$app/Content/resources/vfs/shaders/\"\nif [ \"${SHARE_BUILD:-0}\" = 1 ]; then\n  # no game and no mods: OpenMW's own openmw.cfg (its default fallback values), our paths; the app adds the\n  # player's data folder and content files in the user openmw.cfg once it has copied them (tvos/gamedata.mm)\n  rm -rf \"$app/Content/Data Files\" \"$app/Content/mods\"\n  sed -e 's|\\.\\./Resources/||g' \"$OPENMW_BUILD/OpenMW.app/Contents/Resources/openmw.cfg\" > \"$app/Content/openmw.cfg\"\n  printf '\\nencoding=win1252\\nno-sound=0\\n' >> \"$app/Content/openmw.cfg\"\nelse\n  cp \"$PROJECT_DIR/files/openmw.cfg\" \"$app/Content/\"\n  rsync -a --delete --exclude \".DS_Store\" \"$MORROWIND_DATA/\" \"$app/Content/Data Files/\"\n  # mods from files/mods.list (textures converted with tools/convert-textures.sh), and their openmw.cfg lines\n  \"$PROJECT_DIR/../tools/bundle-mods.sh\" \"$app/Content\" \"$PROJECT_DIR/files/mods.list\" \"$PROJECT_DIR/../mods\"\nfi\n# Xcode signs only when its own inputs changed, so a fresh OpenMW alone would ship unsigned: sign here too\nif [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]; then\n  xcent=\"$TARGET_TEMP_DIR/$FULL_PRODUCT_NAME.xcent\"\n  if [ -f \"$xcent\" ]; then\n    codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --entitlements \"$xcent\" --generate-entitlement-der \"$app\"\n  else\n    # simulator builds have no entitlements file\n    codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" \"$app\"\n  fi\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		016464461200DE30BB75AE5A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EDB60D2B426292E2C7C0488 /* main.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C91327AA100249E5601D0610 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70B84F5A7B98664E6C0E068D /* main.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4112ED502C9BD1C1D1B42249 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_DEBUG_DYLIB = NO;
+				EXECUTABLE_NAME = openmw;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Morrowind;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcdoe98.OpenMWTV;
+				PRODUCT_NAME = OpenMWTV;
+				SDKROOT = appletvos;
+				SHARE_BUILD = 1;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		4CE380126480DD07099CC744 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_DEBUG_DYLIB = NO;
+				EXECUTABLE_NAME = openmw;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Morrowind;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcdoe98.OpenMWTV;
+				PRODUCT_NAME = OpenMWTV;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		83DA836C3CE1A7F26AB5717F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 259XM3CZ7F;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MORROWIND_DATA = "$(HOME)/Projects/morrowind-data/gog/Data Files";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OPENMW_BUILD = "$(HOME)/Projects/openmw/build-tvos";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SHARE_BUILD = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		921743CA07AE46D825A23758 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_DEBUG_DYLIB = NO;
+				EXECUTABLE_NAME = openmw;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Morrowind;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcdoe98.OpenMWTV;
+				PRODUCT_NAME = OpenMWTV;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		D17CEC45686A6F455C2366D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_DEBUG_DYLIB = NO;
+				EXECUTABLE_NAME = openmw;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Morrowind;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcdoe98.OpenMWTV;
+				PRODUCT_NAME = OpenMWTV;
+				SDKROOT = appletvos;
+				SHARE_BUILD = 1;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		E98F343BCED26243B013A75F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 259XM3CZ7F;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MORROWIND_DATA = "$(HOME)/Projects/morrowind-data/gog/Data Files";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OPENMW_BUILD = "$(HOME)/Projects/openmw/build-tvos";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SHARE_BUILD = 0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00A7161811E0C793707AFCEB /* Build configuration list for PBXNativeTarget "OpenMWTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CE380126480DD07099CC744 /* Debug */,
+				921743CA07AE46D825A23758 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1FCD9B33A542FCE9B039BD21 /* Build configuration list for PBXNativeTarget "OpenMWTV-Share" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D17CEC45686A6F455C2366D3 /* Debug */,
+				4112ED502C9BD1C1D1B42249 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D15B9905E8AECA3500014D71 /* Build configuration list for PBXProject "OpenMWTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83DA836C3CE1A7F26AB5717F /* Debug */,
+				E98F343BCED26243B013A75F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F191ED99CAA552CE047A503C /* Project object */;
+}

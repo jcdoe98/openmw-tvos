@@ -1,0 +1,27 @@
+uniform_float uGamma {
+    default = 1.4;
+    step = 0.01;
+    min = 0.5;
+    max = 3.0;
+    display_name = "Gamma";
+}
+
+fragment main {
+
+    omw_In vec2 omw_TexCoord;
+
+    void main()
+    {
+        vec4 color = omw_GetLastShader(omw_TexCoord);
+        color.rgb = pow(max(color.rgb, vec3(0.0)), vec3(1.0 / uGamma));
+
+        omw_FragColor = color;
+    }
+}
+
+technique {
+    description = "Apple TV: OpenMW's gamma adjustment raised by default, since Morrowind looks dark on a TV";
+    version = "1.0";
+    author = "OpenMW tvOS";
+    passes = main;
+}

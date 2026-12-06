@@ -1,0 +1,81 @@
+diff --git a/apps/openmw/mwrender/renderingmanager.cpp b/apps/openmw/mwrender/renderingmanager.cpp
+index 882c2e46ef..2660e13120 100644
+--- a/apps/openmw/mwrender/renderingmanager.cpp
++++ b/apps/openmw/mwrender/renderingmanager.cpp
+@@ -284,6 +284,10 @@ namespace MWRender
+ 
+         globalDefines["reverseZ"] = reverseZ ? "1" : "0";
+ 
++        // PCF for shadow edges (from the MOMW Android port's ng-gl4es.patch)
++        globalDefines["shadowMapSize"] = std::to_string(Settings::shadows().mShadowMapResolution);
++        globalDefines["PCFSamples"] = std::to_string(Settings::shadows().mPercentageCloserFiltering);
++
+         // It is unnecessary to stop/start the viewer as no frames are being rendered yet.
+         mResourceSystem->getSceneManager()->getShaderManager().setGlobalDefines(globalDefines);
+ 
+diff --git a/components/settings/categories/shadows.hpp b/components/settings/categories/shadows.hpp
+index b6349dfd44..5732471e63 100644
+--- a/components/settings/categories/shadows.hpp
++++ b/components/settings/categories/shadows.hpp
+@@ -42,6 +42,7 @@ namespace Settings
+         SettingValue<bool> mTerrainShadows{ mIndex, "Shadows", "terrain shadows" };
+         SettingValue<bool> mObjectShadows{ mIndex, "Shadows", "object shadows" };
+         SettingValue<bool> mEnableIndoorShadows{ mIndex, "Shadows", "enable indoor shadows" };
++        SettingValue<int> mPercentageCloserFiltering{ mIndex, "Shadows", "percentage closer filtering" };
+     };
+ }
+ 
+diff --git a/files/settings-default.cfg b/files/settings-default.cfg
+index a8e521948a..84087e94cd 100644
+--- a/files/settings-default.cfg
++++ b/files/settings-default.cfg
+@@ -1083,6 +1083,9 @@ object shadows = false
+ # Allow shadows indoors. Due to limitations with Morrowind's data, only actors can cast shadows indoors, which some might feel is distracting.
+ enable indoor shadows = true
+ 
++# Smooth out shadows edges, 0 = 1 sample, 1 = 2*2 samples, 2 = 3*3 samples and so on.
++percentage closer filtering = 1
++
+ [Physics]
+ # Set the number of background threads used for physics.
+ # If no background threads are used, physics calculations are processed in the main thread
+diff --git a/files/shaders/compatibility/shadows_fragment.glsl b/files/shaders/compatibility/shadows_fragment.glsl
+index 3c7a37a162..226779de71 100644
+--- a/files/shaders/compatibility/shadows_fragment.glsl
++++ b/files/shaders/compatibility/shadows_fragment.glsl
+@@ -13,6 +13,26 @@
+     @endforeach
+ #endif // SHADOWS
+ 
++#if SHADOWS
++// PCF (from the MOMW Android port): (PCFSamples+1)^2 hardware-compared taps, each already 2x2-filtered by LINEAR
++float calcShadowing(sampler2DShadow shadowTexture, vec4 lightSpacePos)
++{
++    float offset = 1.0 / @shadowMapSize.0;
++    float numPixels = @PCFSamples.0 + 1.0;
++    float mult = (numPixels - 1.0) / 2.0;
++    float shadowing = 0.0;
++    for (float y = -mult; y <= mult; y += 1.0)
++    {
++        for (float x = -mult; x <= mult; x += 1.0)
++        {
++            vec4 offsets = vec4(x * offset, y * offset, -0.001, 0.0);
++            shadowing += min(shadow2DProj(shadowTexture, lightSpacePos + offsets * vec4(lightSpacePos.w, lightSpacePos.w, 1.0, 1.0)).r, 1.0);
++        }
++    }
++    return shadowing / (numPixels * numPixels);
++}
++#endif
++
+ float unshadowedLightRatio(float distance)
+ {
+     float shadowing = 1.0;
+@@ -32,7 +52,7 @@ float unshadowedLightRatio(float distance)
+ #endif
+             if (all(lessThan(shadowXYZ.xy, vec2(1.0, 1.0))) && all(greaterThan(shadowXYZ.xy, vec2(0.0, 0.0))))
+             {
+-                shadowing = min(shadow2DProj(shadowTexture@shadow_texture_unit_index, shadowSpaceCoords@shadow_texture_unit_index).r, shadowing);
++                shadowing = min(calcShadowing(shadowTexture@shadow_texture_unit_index, shadowSpaceCoords@shadow_texture_unit_index), shadowing);
+ 
+                 doneShadows = all(lessThan(shadowXYZ, vec3(0.95, 0.95, 1.0))) && all(greaterThan(shadowXYZ, vec3(0.05, 0.05, 0.0)));
+ #if @perspectiveShadowMaps
