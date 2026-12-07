@@ -79,7 +79,3 @@ tools/convert-textures.sh mod <mod's textures folder> <output folder> [max size]
 - **Memory:** distant objects are off, to stay under the TV's 2.1 GB per-app limit.
 - **Setup:** the server is a manual step for now. A one-click installer is on the TODO.
 - **Converter:** Mac only, for now.
-
-## How it works
-
-The memory limits, the texture conversion, and why the game files live on a server: see the [developer notes](docs/dev-notes.md).
