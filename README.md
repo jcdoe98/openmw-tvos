@@ -38,9 +38,9 @@ python3 propylon.py
 - The TV only takes `Data Files` and `Morrowind.ini`: about 1.8 GB for the GOG version, every file checked with SHA-256.
 - On first launch it imports your `Morrowind.ini` with OpenMW's own importer. (Skip that and the menus go magenta.)
 
-### Step 3: textures (do this, or you'll run out of memory)
+### Step 3: textures (optional if you play vanilla, really important if you use mods)
 
-The Apple TV's GPU can't use Morrowind's DDS textures, so unconverted ones get unpacked to full size in memory. Convert them with `tools/convert-textures.sh`:
+Convert textures first with `tools/convert-textures.sh`:
 
 ```sh
 # the game's own textures
@@ -66,8 +66,7 @@ tools/convert-textures.sh mod <mod's textures folder> <output folder> [max size]
 
 ### Step 5: install the app
 
-- Upload the IPA through Atvloadly's web page. It's small (about 40 MB): the game files come from Propylon on first launch.
-- Use the web page rather than Atvloadly's automation for big IPAs: my personal 1.8 GB build (game files inside) took about 6 minutes there, while the automation stalled.
+- Upload the IPA through Atvloadly's web page. The IPA is small (about 40 MB): the game files come from Propylon on first launch.
 
 ### Step 6: first launch
 
@@ -92,3 +91,5 @@ The game files live on the server, not the ATV, because the ATV has a pesky habi
 Enter NAS. Propylon hands the games their files and saves when they ask, and the games upload their saves to it within seconds of saving, so nothing gets lost when tvOS tidies up. Install the IPA with Atvloadly, drop your game files and mods into the folders, and you’re up and running. :)
 
 Once it has its files, the game runs natively on the ATV. OpenMW 0.52 renders with OpenGL, which the ATV doesn’t have; it only has the pared-back mobile version, OpenGL ES, and even that’s deprecated. gl4es bridges the gap, and you still get OpenMW’s shader water with reflections, shadows, distant land and weather fog.
+
+Oh, no distant objects.  I have no clue why, either.  It’s a fast travel problem.  When you fast travel, the cells you have loaded get released, and the cells you are entering get loaded. The engine is hanging onto stuff—-textures or meshes—even after leaving those cells, and I’m not entirely sure why.  My guess is its something really deep in how Gamebryo works, like an internal tracking system that doesn’t really matter on a reasonable pc but which is brutal on an ATV, lol.
