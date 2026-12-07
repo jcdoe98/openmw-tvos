@@ -1,4 +1,4 @@
-# Silt Strider
+# Silt Strider: OpenMW for Apple TV
 
 *N’wah, outlander! You want WHAT on your Apple TV? Well, I’ve heard stranger demands from an Ashlander…*
 

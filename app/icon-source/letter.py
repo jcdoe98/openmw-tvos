@@ -1,4 +1,4 @@
-"""Makes the shareable build's icon: a copy of Assets.xcassets with "Morrowind" lettered on the icon's front layer
+"""Makes the shareable build's icon: a copy of Assets.xcassets with "Silt Strider" lettered on the icon's front layer
 (so it moves with the parallax) and on the Top Shelf images, in Mystic Cards, the Morrowind-style font OpenMW ships.
 The lettering also tells the shareable build apart from the personal one on the TV.
 usage: <python with Pillow> letter.py <Assets.xcassets> <Assets-share.xcassets> <font.ttf>"""
@@ -6,7 +6,7 @@ import os, shutil, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 src, dst, font_path = sys.argv[1:4]
-TEXT = "Morrowind"
+TEXT = "Silt Strider"  # the project name (2026-12-06; was "Morrowind", Bethesda's name)
 FILL = (236, 214, 160, 255)  # bone/parchment, like the game's menu text
 
 
