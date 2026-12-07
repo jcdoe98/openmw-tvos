@@ -1,6 +1,6 @@
 # Developer notes: how it all works
 
-The Apple TV kills any app that goes over about 2 GB of memory (2.1 GB on the A15 model). Vanilla Morrowind fits fine as long as you don’t switch on every graphics option, but mods eat into that headroom fast.
+The Apple TV kills any app that goes over about 2 GB of memory. Vanilla Morrowind fits fine as long as you don’t switch on every graphics option, but mods eat into that headroom fast.
 
 Morrowind’s textures are DDS files. The ATV’s GPU has no silicon for them, so they get unpacked up front and kept uncompressed, at 4 bytes a pixel. What it does have silicon for is ETC2. It’s all the same to me, so I transcoded the textures. Vanilla saves 20–50 MB depending on where you are; with Morrowind Enhanced Textures 1k (cut down to 512 for RAM’s sake), I saved 120–300 MB.
 
@@ -11,5 +11,7 @@ Enter NAS. Propylon hands the games their files and saves when they ask, and the
 Once it has its files, the game runs natively on the ATV. OpenMW 0.52 renders with OpenGL, which the ATV doesn’t have; it only has the pared-back mobile version, OpenGL ES, and even that’s deprecated. gl4es bridges the gap, and you still get OpenMW’s shader water with reflections, shadows, distant land and weather fog.
 
 Oh, no distant objects.  I have no clue why, either.  It’s a fast travel problem.  When you fast travel, the cells you have loaded get released, and the cells you are entering get loaded. The engine is hanging onto stuff—-textures or meshes—even after leaving those cells, and I’m not entirely sure why.  It’s clearly part of the way the engine works, but I don’t get why. The kind of thing that doesn’t really matter on a reasonable PC but is brutal on an ATV, lol.
+
+It might be related to the navmesh.  That’s an invisible map of traversable terrain that the game keeps for monsters and npcs, and it makes it as you go, so it gets bigger and bigger.  Mine has been a few hundred MB before.  Expanding that mesh to include objects beyond the default number of cells might be more than a streaming box can handle.
 
 [Back to the README](../README.md)
