@@ -17,13 +17,13 @@ What you need
 
 *I’ve only tested on my own ATV 4k 3rd generation.  YMMV.
 
-
+How to install:
 
 Step 1: run the server (savehub)
 
-• python3 savehub.py (repository: savehub). It uses only Python's standard library.
+• python3 savehub.py (repository: savehub). 
 • Defaults: saves go in ~/GameSaves, game files and mods in ~/GameData, port 8737.
-• To keep it running on a Mac: the included com.jcdoe98.savehub.plist is a LaunchAgent (edit its paths).
+• To keep it running on a Mac: the included com.<name>.savehub.plist is a LaunchAgent (edit its paths).
 • Setup page: http://<your-mac>.local:8737/ in a browser. It shows what each game still needs and when the Apple TV last checked in.
 • The TV finds the server on its own via Bonjour, so nobody types an address.
 
