@@ -21,15 +21,15 @@ Silt Strider is a port of OpenMW 0.52 RC1 to the Apple TV. It requires tvOS 17 o
 
 ## How to install
 
-### Step 1: run the server (savehub)
+### Step 1: run the server (Propylon)
 
 ```sh
-python3 savehub.py
+python3 propylon.py
 ```
 
-- It's in the [savehub](https://github.com/jcdoe98/savehub) repository.
+- It's in the [Propylon](https://github.com/jcdoe98/propylon) repository.
 - Defaults: saves go in `~/GameSaves`, game files and mods in `~/GameData`, port `8737`.
-- To keep it running on a Mac: the included `com.<name>.savehub.plist` is a LaunchAgent (edit its paths).
+- To keep it running on a Mac: the included `com.<name>.propylon.plist` is a LaunchAgent (edit its paths).
 - Setup page: `http://<your-mac>.local:8737/` in a browser. It shows what each game still needs and when the Apple TV last checked in.
 - The TV finds the server on its own via Bonjour, so nobody types an address.
 
@@ -91,6 +91,6 @@ Morrowind stores its textures in a proprietary format called DDS. The ATV has no
 
 The game files are stored on the server, not the ATV. The ATV has a pesky habit of erasing your cache files if it wants to use that space instead. tvOS only guarantees you the contents of the .ipa and 500 KB of cache space. The ATV also doesn’t give you a USB port, so you can’t attach… anything.
 
-Enter NAS as a storage solution. Save hub serves game files and saves when games requests and games automatically upload their backups to save hub ASAP, preventing hiccups in gaming. Just install the ipa via Atvloadly, drop your game files and mods into the folders, and you’re up and running. :)
+Enter NAS as a storage solution. Propylon serves game files and saves when games requests and games automatically upload their backups to Propylon ASAP, preventing hiccups in gaming. Just install the ipa via Atvloadly, drop your game files and mods into the folders, and you’re up and running. :)
 
-On device, after polling save hub for game files and saves, the game runs native on the ATV. OpenMW 0.52 uses OpenGL for its back end. The ATV doesn’t have OpenGL, but it does have the pared back mobile version, OpenGL ES. Even then, it is deprecated and not the current version. This implementation supports full OpenMW water shaders, distant land, fog, whatever else we did.
+On device, after polling Propylon for game files and saves, the game runs native on the ATV. OpenMW 0.52 uses OpenGL for its back end. The ATV doesn’t have OpenGL, but it does have the pared back mobile version, OpenGL ES. Even then, it is deprecated and not the current version. This implementation supports full OpenMW water shaders, distant land, fog, whatever else we did.
