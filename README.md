@@ -1,25 +1,23 @@
-What it is
+N’wah, outlander!  You want WHAT on your Apple TV?  Well, I’ve heard stranger demands from an Ashlander…
+
+xxxxx is a port of OpenMW 0.52 RC1 to the Apple TV.  It requires tvOS 17 or later, and can be sideloaded (no jailbreak required).  The control system has been reworked to be entirely manageable with a gamepad, including an on-screen keyboard.  And of course, mods are supported.
 
 • Morrowind (Game of the Year: Tribunal and Bloodmoon) on Apple TV, using OpenMW 0.52 RC1.
 • Tested on the Apple TV 4K, 3rd generation (A15). Needs tvOS 17 or later.
 • Runs at 1080p, 60 fps.
-• Played with a game controller: menus work with the d-pad, L1/R1 switch tabs, and there's an on-screen keyboard for names.
-• Players bring their own Morrowind (GOG, Steam or CD). The app contains no game files.
+• Played entirely with a game controller: menus work with the d-pad
 • Mods are supported.
 
 What you need
 
-• Apple TV 4K (A15).
-• Your own Morrowind.
-• A Mac on the same network, to run the server. Any machine with Python 3 works: Mac, Raspberry Pi, Linux.
-• Atvloadly, to install the app. A free Apple account is fine; Atvloadly re-signs the app every 7 days by itself.
+• Apple TV 4k*
+• Your own Morrowind game files.
+• A Computer capable of running Python 3 on the same network, to run the server.
+• Atvloadly, to install the app. I use the same computer for both. :)
 
-Spellings and names
+*I’ve only tested on my own ATV 4k 3rd generation.  YMMV.
 
-• OpenMW, Atvloadly, tvOS, Bonjour, savehub
-• ETC2, EAC (the alpha part), KTX (the file format), DDS (Morrowind's original texture files)
-• BSA (Morrowind's archives), ESM / ESP (master files and plugins), Morrowind.ini, Data Files
-• etcpak (the encoder the converter uses), gl4es (translates OpenGL to the Apple TV's OpenGL ES)
+
 
 Step 1: run the server (savehub)
 
@@ -73,4 +71,17 @@ Limits to mention
 • Setup: the server is a manual step today. A one-click installer is on the TODO.
 • Converter: runs on a Mac only, for now.
 
+**How does it all work?**
+The Apple TV will kill your task if it exceeds 2 gb.  You must stay under 2 gb.  This isn’t a problem if you stick to vanilla Morrowind and don’t turn on all of the graphics filters.  But if you would like mods, this doesn’t give you much headroom.
+
+Morrowind stores its textures in a proprietary format called DDS.  The ATV has no problem decompressing them, but it doesn’t have specialized silicon for doing this.  So, for the sake of speed, it decompresses all of its textures in advance and stores them uncompressed.  The ATV has specialized silicon for a different compression format, ETC2.  Its all the same to me, so I transcoded the textures.  Vanilla Morrowind, you’ll save about 50 mb on the run time I think.  I used Morrowind Enhanced Textures 1k (cut down to 512 for ram sake), and transcoded, I saved a few hundred mb.  
+
+The game files are stored on the server, not the ATV.  The ATV has a 
 One fix on my side: a code comment in the OpenMW changes says the textures are ASTC. They're ETC2, so I'll correct that comment.
+
+Spellings and names
+
+• OpenMW, Atvloadly, tvOS, Bonjour, savehub
+• ETC2, EAC (the alpha part), KTX (the file format), DDS (Morrowind's original texture files)
+• BSA (Morrowind's archives), ESM / ESP (master files and plugins), Morrowind.ini, Data Files
+• etcpak (the encoder the converter uses), gl4es (translates OpenGL to the Apple TV's OpenGL ES)
