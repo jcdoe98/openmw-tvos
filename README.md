@@ -76,8 +76,11 @@ The Apple TV will kill your task if it exceeds 2 gb.  You must stay under 2 gb. 
 
 Morrowind stores its textures in a proprietary format called DDS.  The ATV has no problem decompressing them, but it doesn’t have specialized silicon for doing this.  So, for the sake of speed, it decompresses all of its textures in advance and stores them uncompressed.  The ATV has specialized silicon for a different compression format, ETC2.  Its all the same to me, so I transcoded the textures.  Vanilla Morrowind, you’ll save about 50 mb on the run time I think.  I used Morrowind Enhanced Textures 1k (cut down to 512 for ram sake), and transcoded, I saved a few hundred mb.  
 
-The game files are stored on the server, not the ATV.  The ATV has a 
-One fix on my side: a code comment in the OpenMW changes says the textures are ASTC. They're ETC2, so I'll correct that comment.
+The game files are stored on the server, not the ATV.  The ATV has a pesky habit of erasing your cache files if it wants to use that space instead.  tvOS only guarantees you the contents of the .ipa and 500kb of cache space.  The ATV also doesn’t give you a USB port, so you can’t attach… anything.  
+
+Enter NAS as a storage solution.  Save hub serves game files and saves when games requests and games automatically upload their backups to save hub ASAP, preventing hiccups in gaming. Just install the ipa via Atvloadly, drop your game files and mods into the folders, and you’re up and running.  :)
+
+On device, after polling save hub for game files and saves, the game runs native on the ATV.  OpenMW 0.52 uses OpenGL for its back end.  The ATV doesn’t have OpenGL, but it does have the pared back mobile version, OpenGL ES.  Even then, it is deprecated and not the current version.  This implementation supports full OpenMW water shaders, distant land, fog, whatever else we did.
 
 Spellings and names
 
