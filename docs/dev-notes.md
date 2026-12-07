@@ -10,6 +10,6 @@ Enter NAS. Propylon hands the games their files and saves when they ask, and the
 
 Once it has its files, the game runs natively on the ATV. OpenMW 0.52 renders with OpenGL, which the ATV doesn’t have; it only has the pared-back mobile version, OpenGL ES, and even that’s deprecated. gl4es bridges the gap, and you still get OpenMW’s shader water with reflections, shadows, distant land and weather fog.
 
-Oh, no distant objects.  I have no clue why, either.  It’s a fast travel problem.  When you fast travel, the cells you have loaded get released, and the cells you are entering get loaded. The engine is hanging onto stuff—-textures or meshes—even after leaving those cells, and I’m not entirely sure why.  My guess is its something really deep in how Gamebryo works, like an internal tracking system that doesn’t really matter on a reasonable pc but which is brutal on an ATV, lol.
+Oh, no distant objects.  I have no clue why, either.  It’s a fast travel problem.  When you fast travel, the cells you have loaded get released, and the cells you are entering get loaded. The engine is hanging onto stuff—-textures or meshes—even after leaving those cells, and I’m not entirely sure why.  It’s not a leak, and it’s not just OpenMW: a couple of its caches (navigation meshes, preloaded cells) account for part of it, but the rest sits below the engine, somewhere in the graphics driver or the GL translation layer. The kind of thing that doesn’t really matter on a reasonable PC but is brutal on an ATV, lol.
 
 [Back to the README](../README.md)
