@@ -8,9 +8,9 @@ The game files live on the server, not the ATV, because the ATV has a pesky habi
 
 Enter NAS. Propylon hands the games their files and saves when they ask, and the games upload their saves to it within seconds of saving, so nothing gets lost when tvOS tidies up. Install the IPA with Atvloadly, drop your game files and mods into the folders, and you’re up and running. :)
 
-Once it has its files, the game runs natively on the ATV. OpenMW 0.52 renders with OpenGL, which the ATV doesn’t have; it only has the pared-back mobile version, OpenGL ES, and even that’s deprecated. gl4es bridges the gap, and you still get OpenMW’s shader water with reflections, shadows, distant land and weather fog.
+Once it has its files, the game runs natively on the ATV. OpenMW 0.52 renders with OpenGL, which the ATV doesn’t have; it only has the pared-back mobile version, OpenGL ES, and even that’s deprecated. gl4es bridges the gap.  Eventually, I’ll move to a metal backend.  Eventually.
 
-Oh, no distant objects.  I have no clue why, either.  It’s a fast travel problem.  When you fast travel, the cells you have loaded get released, and the cells you are entering get loaded. The engine is hanging onto stuff—-textures or meshes—even after leaving those cells, and I’m not entirely sure why.  It’s clearly part of the way the engine works, but I don’t get why. The kind of thing that doesn’t really matter on a reasonable PC but is brutal on an ATV, lol.
+Oh, no distant objects.  I have no clue why, either.  It’s a fast travel problem.  When you fast travel, the cells you have loaded get released, and the cells you are entering get loaded. The engine is hanging onto stuff—-textures or meshes—even after leaving those cells, and I’m not entirely sure why.  It’s clearly part of the way the engine works, but I don’t get why. I wouldn’t care if I were using a decent pc, hehe.
 
 It might be related to the navmesh.  That’s an invisible map of traversable terrain that the game keeps for monsters and npcs, and it makes it as you go, so it gets bigger and bigger.  Mine has been a few hundred MB before.  Expanding that mesh to include objects beyond the default number of cells might be more than a streaming box can handle.
 
