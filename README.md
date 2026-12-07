@@ -1,8 +1,8 @@
-# xxxxx
+# Silt Strider
 
 *N’wah, outlander! You want WHAT on your Apple TV? Well, I’ve heard stranger demands from an Ashlander…*
 
-xxxxx is a port of OpenMW 0.52 RC1 to the Apple TV. It requires tvOS 17 or later, and can be sideloaded (no jailbreak required). The control system has been reworked to be entirely manageable with a gamepad, including an on-screen keyboard. And of course, mods are supported.
+Silt Strider is a port of OpenMW 0.52 RC1 to the Apple TV. It requires tvOS 17 or later, and can be sideloaded (no jailbreak required). The control system has been reworked to be entirely manageable with a gamepad, including an on-screen keyboard. And of course, mods are supported.
 
 - Morrowind (Game of the Year: Tribunal and Bloodmoon) on Apple TV, using OpenMW 0.52 RC1.
 - Tested on the Apple TV 4K, 3rd generation (A15). Needs tvOS 17 or later.
