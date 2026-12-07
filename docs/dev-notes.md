@@ -2,7 +2,7 @@
 
 The Apple TV kills any app that goes over about 2 GB of memory. Vanilla Morrowind fits fine as long as you don’t switch on every graphics option, but mods eat into that headroom fast.
 
-Morrowind’s textures are DDS files. The ATV’s GPU has no silicon for them, so they get unpacked up front and kept uncompressed, at 4 bytes a pixel. What it does have silicon for is ETC2. It’s all the same to me, so I transcoded the textures. Vanilla saves 20–50 MB depending on where you are; with Morrowind Enhanced Textures 1k (cut down to 512 for RAM’s sake), I saved 120–300 MB.
+Morrowind’s textures are DDS files. The ATV’s GPU has no silicon for them, so they get unpacked up front and kept uncompressed, at 4 bytes a pixel. What it does have silicon for is ETC2. A picture of a sword is a picture of a sword, so I transcoded the textures. Vanilla saves 20–50 MB depending on where you are; with Morrowind Enhanced Textures 1k (cut down to 512 for RAM’s sake), I saved 120–300 MB.
 
 The game files live on the server, not the ATV, because the ATV has a pesky habit of erasing your cache when it wants the space back. tvOS only guarantees the contents of the .ipa and 500 KB of cache. And there’s no USB port, so you can’t attach… anything.
 
