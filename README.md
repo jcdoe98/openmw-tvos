@@ -51,8 +51,8 @@ tools/convert-textures.sh mod <mod's textures folder> <output folder> [max size]
 ```
 
 - You get `textures/*.ktx` in ETC2: half a byte per pixel for opaque textures, one byte for ones with transparency (EAC alpha).
-- The few that convert badly, and the menu frame pieces, stay uncompressed so they look exactly right.
-- `-check.tsv` next to the output says how well each texture converted.
+- Textures that would convert badly (about 280 of the game's 4,800), and the menu frame pieces, stay uncompressed so they look exactly right.
+- `<output folder>-check.tsv` says how well each texture converted.
 - Where both exist, the game uses the `.ktx` over the `.dds`.
 - Mac only for now: the encoder (`dds2ktx`) is Swift, built with `tools/build-dds2ktx.sh` (it expects an etcpak source folder at a fixed path). A Python version is on the TODO.
 - Not yet confirmed: for the downloading build, drop the converted output into `Mods` as its own folder.
@@ -66,7 +66,8 @@ tools/convert-textures.sh mod <mod's textures folder> <output folder> [max size]
 
 ### Step 5: install the app
 
-- Upload the IPA through Atvloadly's web page. My 1.8 GB build took about 6 minutes. (Atvloadly's automation choked on big files; the web page didn't.)
+- Upload the IPA through Atvloadly's web page. It's small (about 40 MB): the game files come from Propylon on first launch.
+- Use the web page rather than Atvloadly's automation for big IPAs: my personal 1.8 GB build (game files inside) took about 6 minutes there, while the automation stalled.
 
 ### Step 6: first launch
 
@@ -82,12 +83,12 @@ tools/convert-textures.sh mod <mod's textures folder> <output folder> [max size]
 
 ## How does it all work?
 
-The Apple TV kills any app that goes over 2 GB of memory. Vanilla Morrowind fits fine as long as you don’t switch on every graphics option, but mods eat into that headroom fast.
+The Apple TV kills any app that goes over about 2 GB of memory (2.1 GB on the A15 model). Vanilla Morrowind fits fine as long as you don’t switch on every graphics option, but mods eat into that headroom fast.
 
-Morrowind’s textures are DDS files. The ATV can decompress them, but it has no silicon for it, so it unpacks them all up front and keeps them uncompressed. What it does have silicon for is ETC2. It’s all the same to me, so I transcoded the textures. Vanilla saves about 50 MB, I think; with Morrowind Enhanced Textures 1k (cut down to 512 for RAM’s sake), I saved a few hundred.
+Morrowind’s textures are DDS files. The ATV’s GPU has no silicon for them, so they get unpacked up front and kept uncompressed, at 4 bytes a pixel. What it does have silicon for is ETC2. It’s all the same to me, so I transcoded the textures. Vanilla saves 20–50 MB depending on where you are; with Morrowind Enhanced Textures 1k (cut down to 512 for RAM’s sake), I saved 120–300 MB.
 
 The game files live on the server, not the ATV, because the ATV has a pesky habit of erasing your cache when it wants the space back. tvOS only guarantees the contents of the .ipa and 500 KB of cache. And there’s no USB port, so you can’t attach… anything.
 
-Enter NAS. Propylon hands the games their files and saves when they ask, and the games upload their saves to it as soon as they change, so nothing gets lost when tvOS tidies up. Install the IPA with Atvloadly, drop your game files and mods into the folders, and you’re up and running. :)
+Enter NAS. Propylon hands the games their files and saves when they ask, and the games upload their saves to it within seconds of saving, so nothing gets lost when tvOS tidies up. Install the IPA with Atvloadly, drop your game files and mods into the folders, and you’re up and running. :)
 
-Once it has its files, the game runs natively on the ATV. OpenMW 0.52 renders with OpenGL, which the ATV doesn’t have; it only has the pared-back mobile version, OpenGL ES, and even that’s deprecated. gl4es bridges the gap, and you still get OpenMW’s water reflections and refraction, shadows, distant land and fog.
+Once it has its files, the game runs natively on the ATV. OpenMW 0.52 renders with OpenGL, which the ATV doesn’t have; it only has the pared-back mobile version, OpenGL ES, and even that’s deprecated. gl4es bridges the gap, and you still get OpenMW’s shader water with reflections, shadows, distant land and weather fog.
