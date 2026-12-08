@@ -59,7 +59,7 @@ tools/convert-textures.sh mod <mod's textures folder> <output folder> 512  # a t
 
 ### 5. Install the app
 
-Upload the IPA (about 40 MB) through [Atvloadly](https://github.com/bitxeno/atvloadly)'s web page.
+Download the IPA from the [latest release](https://github.com/jcdoe98/openmw-tvos/releases/latest) and upload it through [Atvloadly](https://github.com/bitxeno/atvloadly)'s web page.
 
 ### 6. Play
 

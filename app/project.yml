@@ -17,7 +17,7 @@ targets:
   OpenMWTV:
     templates: [MorrowindApp]
     sources: [Stub, Assets.xcassets]
-  # the shareable build: no game files (they come from the player's game server); "Morrowind" lettered on the icon
+  # the shareable build (Silt Strider): no game files (they come from the player's game server); "Silt Strider" lettered on the icon
   # (Assets-share.xcassets, made by icon-source/letter.py) so it can be told apart from the personal one on the TV
   OpenMWTV-Share:
     templates: [MorrowindApp]
@@ -77,6 +77,8 @@ targetTemplates:
             # no game and no mods: OpenMW's own openmw.cfg (its default fallback values), our paths; the app adds the
             # player's data folder and content files in the user openmw.cfg once it has copied them (tvos/gamedata.mm)
             rm -rf "$app/Content/Data Files" "$app/Content/mods"
+            # the public build's name on the home screen: the project's, not Bethesda's
+            /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Silt Strider" "$app/Info.plist"
             sed -e 's|\.\./Resources/||g' "$OPENMW_BUILD/OpenMW.app/Contents/Resources/openmw.cfg" > "$app/Content/openmw.cfg"
             printf '\nencoding=win1252\nno-sound=0\n' >> "$app/Content/openmw.cfg"
           else
