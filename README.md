@@ -20,58 +20,52 @@ Silt Strider is Morrowind on your Apple TV: a port of OpenMW 0.52 RC1, sideloade
 
 ## How to install
 
-### Step 1: run the server (Propylon)
+### 1. Set up the server (Propylon)
+
+Propylon keeps your game files, mods and saves on your computer and hands them to the TV.
+
+1. Download [Propylon](https://github.com/jcdoe98/propylon) and run it:
+   ```sh
+   python3 propylon.py
+   ```
+2. To keep it running on a Mac, edit the paths in the included `.plist` and copy it to `~/Library/LaunchAgents`.
+3. Check it's up at `http://<your-computer>.local:8737/`. That page shows what's still missing.
+
+The TV finds Propylon by itself, so there's no address to type.
+
+### 2. Add Morrowind
+
+Copy your whole Morrowind folder (the one with `Data Files` and `Morrowind.ini` in it) into `~/GameData/openmw/`.
+
+The TV takes only `Data Files` and `Morrowind.ini` (about 1.8 GB for the GOG version) and imports your ini on first launch.
+
+### 3. Convert textures (optional for vanilla, important with mods)
+
+The Apple TV's GPU can't use Morrowind's DDS textures directly, so convert them to ETC2 (Mac only for now):
 
 ```sh
-python3 propylon.py
+tools/build-dds2ktx.sh                                                     # once: builds the encoder
+tools/convert-textures.sh vanilla "<path to Data Files>" <output folder>   # the game's textures
+tools/convert-textures.sh mod <mod's textures folder> <output folder> 512  # a texture mod, capped at 512 px
 ```
 
-- Get it from the [Propylon](https://github.com/jcdoe98/propylon) repository.
-- Saves go in `~/GameSaves`, game files and mods in `~/GameData`. It listens on port `8737`.
-- To keep it running on a Mac, use the included LaunchAgent, `com.<name>.propylon.plist` (edit its paths).
-- Open `http://<your-mac>.local:8737/` for a setup page showing what each game still needs and when the Apple TV last checked in.
-- The TV finds the server by itself (Bonjour). No addresses to type.
+- The game uses the converted `.ktx` over the original `.dds` wherever both exist.
+- `<output folder>-check.tsv` lists how well each texture converted; the few that wouldn't convert cleanly stay uncompressed.
+- Not yet confirmed: put the converted output in `Mods` as its own folder (step 4).
 
-### Step 2: game files
+### 4. Add mods
 
-- Copy your whole Morrowind folder (the one with `Data Files` and `Morrowind.ini` in it) into `~/GameData/openmw/`.
-- The TV only takes `Data Files` and `Morrowind.ini`: about 1.8 GB for the GOG version, every file checked with SHA-256.
-- On first launch it imports your `Morrowind.ini` with OpenMW's own importer. (Skip that and the menus go magenta.)
+- One folder per mod in `~/GameData/openmw/Mods`, laid out like `Data Files` (meshes, textures, `.esp`, `.bsa`…).
+- Mods load in name order (sorted like Finder: "2" before "10"); later ones win when two change the same file.
+- To pick plugins and their order yourself, add a `load order.txt` in `Mods`.
 
-### Step 3: textures (optional if you play vanilla, really important if you use mods)
+### 5. Install the app
 
-Convert textures first with `tools/convert-textures.sh`:
+Upload the IPA (about 40 MB) through [Atvloadly](https://github.com/bitxeno/atvloadly)'s web page.
 
-```sh
-# the game's own textures
-tools/convert-textures.sh vanilla "<path to Data Files>" <output folder>
+### 6. Play
 
-# a texture mod (optional max size, e.g. 512)
-tools/convert-textures.sh mod <mod's textures folder> <output folder> [max size]
-```
-
-- You get `textures/*.ktx` in ETC2: half a byte per pixel for opaque textures, one byte for ones with transparency (EAC alpha).
-- Textures that would convert badly (about 280 of the game's 4,800), and the menu frame pieces, stay uncompressed so they look exactly right.
-- `<output folder>-check.tsv` says how well each texture converted.
-- Where both exist, the game uses the `.ktx` over the `.dds`.
-- Mac only for now: the encoder (`dds2ktx`) is Swift, built with `tools/build-dds2ktx.sh` (it expects an etcpak source folder at a fixed path). A Python version is on the TODO.
-- Not yet confirmed: for the downloading build, drop the converted output into `Mods` as its own folder.
-
-### Step 4: mods
-
-- One folder per mod in `~/GameData/openmw/Mods`, laid out like `Data Files` (meshes, textures, `.esp`, `.bsa`…). A mod packed one folder too deep still works.
-- Folders load in name order, sorted like Finder ("2" before "10"). Later ones win when two mods change the same file, and plugins switch on in the same order.
-- Want a different plugin order? Put a `load order.txt` in `Mods`.
-- Convert texture mods too (step 3).
-
-### Step 5: install the app
-
-- Upload the IPA through Atvloadly's web page. The IPA is small (about 40 MB): the game files come from Propylon on first launch.
-
-### Step 6: first launch
-
-- It finds the server, downloads the game files and mods, imports the ini, and starts.
-- Saves go back to the server, in `~/GameSaves/openmw/<character>/`. Overwritten saves are kept in `.versions`.
+On first launch the app finds Propylon, downloads your game files and mods, and starts. Saves go back to Propylon (`~/GameSaves/openmw/`); overwritten saves are kept in `.versions`.
 
 ## Limits
 
